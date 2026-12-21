@@ -20,7 +20,7 @@ const TALKS = [
 ];
 
 
-/* SPEAKERS — change a name or role here; the photo lives in images/<id>.jpg */
+/* SPEAKERS — change a name or role here; the photo is <id>.jpg (e.g. santanu.jpg) */
 const SPEAKERS = [
   { id: "anirban",      name: "Anirban",      role: "" },
   { id: "gourab",       name: "Gourab",       role: "" },
