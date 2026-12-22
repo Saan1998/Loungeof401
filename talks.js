@@ -16,7 +16,7 @@
 */
 
 const TALKS = [
-  {   id: "gourab", date: "2027-01-06", title: "Threshold Signatures", abstract: "A threshold signature scheme divides a private key among n participants, requiring at least t participants to generate a valid signature. Each participant produces a partial signature using their share of the key. In BLS threshold signatures, these partial signatures are combined via Lagrange interpolation to produce a single short signature that can be verified with a common public key, without requiring communication among participants during signing." },
+  {   id: "gourab", date: "2027-01-06", title: "Threshold Signatures", abstract: "A threshold signature scheme divides a private signing key among n participants, requiring at least t participants to generate a valid signature. Each participant produces a partial signature using their share of the key. In BLS threshold signatures, these partial signatures are combined via Lagrange interpolation to produce a single short signature that can be verified with a common public key, without requiring communication among participants during signing." },
 ];
 
 
