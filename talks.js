@@ -16,7 +16,7 @@
 */
 
 const TALKS = [
-  // { id: "santanu", date: "2027-01-09", title: "Your talk title here", abstract: "", slides: "" },
+  // {   id: "gourab", date: "2027-01-06", title: "Threshold Signatures" },
 ];
 
 
