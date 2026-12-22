@@ -50,6 +50,11 @@ header .note{font-size:18px;color:#4d4866;margin:12px 0 26px}
 .next .t{font:700 22px/1.2 "Josefin Sans",Inter,sans-serif;color:#1b1a2e;margin:2px 0}
 .next .m{font-size:15px;color:#4d4866}
 .next.tba{grid-template-columns:minmax(0,1fr)}
+/* talk titles open the abstract pop-up */
+.tt{background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .15s}
+.tt:hover{text-decoration-color:var(--red)}
+.abs{display:inline-flex;align-items:center;min-height:32px;margin-top:8px;padding:0 12px;border-radius:99px;border:1.5px solid var(--red);background:none;color:var(--red);font:600 13.5px Inter,sans-serif;cursor:pointer}
+.abs:hover{background:var(--red);color:#fff}
 @media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr);gap:24px;justify-items:center;text-align:center}
   header .logo{max-width:230px}.next{text-align:left;margin:0 auto}}
 </style>
@@ -102,6 +107,7 @@ header .note{font-size:18px;color:#4d4866;margin:12px 0 26px}
 .who img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--red);flex:none}
 .who:hover span{color:var(--red)}
 .list .ti{font:700 19px/1.3 "Josefin Sans",Inter,sans-serif}
+.list .ti .abs{display:flex;width:max-content;margin-top:6px}
 .tag{display:inline-block;font:600 12.5px Inter,sans-serif;padding:2px 9px;border-radius:99px;background:var(--red);color:#fff;margin-left:8px;vertical-align:2px}
 .empty{padding:28px 0;color:var(--muted);border-bottom:1px solid var(--rule)}
 @media(max-width:700px){.list li{grid-template-columns:minmax(0,1fr);gap:6px}}
@@ -130,7 +136,8 @@ dialog::backdrop{background:rgba(20,16,60,.6)}
 .tk h4{font:700 21px/1.3 "Josefin Sans",Inter,sans-serif;margin:4px 0 6px}
 .tk p{margin:0 0 8px;color:var(--muted)}
 .tk a{font-weight:600}
-@media(max-width:520px){.dh{flex-wrap:wrap;padding:20px}.dh img{width:88px;height:88px}.dh h3{font-size:28px}.db{padding:4px 20px 20px}}
+.dh{position:relative}
+@media(max-width:520px){.dh{flex-wrap:wrap;padding:20px;padding-right:72px}.x{position:absolute;top:14px;right:14px}.dh img{width:88px;height:88px}.dh h3{font-size:28px}.db{padding:4px 20px 20px}}
 </style>
 <dialog id="dlg" aria-labelledby="dname">
   <div class="dh">
@@ -139,6 +146,27 @@ dialog::backdrop{background:rgba(20,16,60,.6)}
     <button class="x" id="close" type="button" aria-label="Close">×</button>
   </div>
   <div class="db" id="dbody"></div>
+</dialog>
+
+<!-- ===================== TALK / ABSTRACT POP-UP ===================== -->
+<style>
+#tdlg .dh img{width:96px;height:96px}
+#tdlg .dh h3{font-size:28px;line-height:1.15}
+#tdlg .ab{font-size:17px;line-height:1.65;margin:18px 0 0;color:var(--ink)}
+#tdlg .none{color:var(--muted);margin:18px 0 0}
+#tdlg .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#tdlg .row a,#tdlg .row button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+#tdlg .row a{background:var(--red);color:#fff;border:0}
+#tdlg .row button{background:none;border:1.5px solid var(--rule);color:var(--ink)}
+@media(max-width:520px){#tdlg .dh img{width:72px;height:72px}#tdlg .dh h3{font-size:23px}}
+</style>
+<dialog id="tdlg" aria-labelledby="ttitle">
+  <div class="dh">
+    <img id="timg" src="" alt="">
+    <div><p id="tmeta" style="margin:0 0 6px"></p><h3 id="ttitle"></h3></div>
+    <button class="x" id="tclose" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="db" id="tbody"></div>
 </dialog>
 
 <!-- ===================== FOOTER ===================== -->
@@ -178,7 +206,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     el.classList.remove('tba');
     el.innerHTML = `<img src="${esc(photo(nx.id))}" alt="">
       <div><div class="k">Next talk · ${esc(long(nx.date))}</div>
-      <div class="t">${esc(nx.title)}</div><div class="m">${esc(byId[nx.id].name)}</div></div>`;
+      <div class="t"><button class="tt" type="button" data-talk="0">${esc(nx.title)}</button></div>
+      <div class="m">${esc(byId[nx.id].name)}</div>
+      ${nx.abstract ? '<button class="abs" type="button" data-talk="0">Read abstract</button>' : ''}</div>`;
   }
 
   // Speaker grid
@@ -193,12 +223,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 
   // All talks
   const list = document.getElementById('list');
-  list.innerHTML = ordered.length ? ordered.filter(t => byId[t.id]).map(t => `
+  list.innerHTML = ordered.length ? ordered.map((t, i) => byId[t.id] ? `
     <li>
       <span class="d">${esc(fmt(t.date, { day: 'numeric', month: 'short', year: 'numeric' }))}<small>${esc(fmt(t.date, { weekday: 'long' }))}</small></span>
       <button class="who" type="button" data-id="${esc(t.id)}"><img src="${esc(photo(t.id))}" alt=""><span>${esc(byId[t.id].name)}</span></button>
-      <span class="ti">${esc(t.title)}${isUp(t) ? '<span class="tag">Upcoming</span>' : ''}</span>
-    </li>`).join('')
+      <span class="ti"><button class="tt" type="button" data-talk="${i}">${esc(t.title)}</button>${isUp(t) ? '<span class="tag">Upcoming</span>' : ''}
+        ${t.abstract ? `<button class="abs" type="button" data-talk="${i}">Abstract</button>` : ''}</span>
+    </li>` : '').join('')
     : '<li class="empty">The first talks will be listed here soon.</li>';
 
   // Speaker panel
@@ -223,7 +254,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   dlg.addEventListener('close', () => { if (location.hash) location.hash = ''; });
   document.getElementById('close').addEventListener('click', closeSpeaker);
   dlg.addEventListener('click', e => { if (e.target === dlg) closeSpeaker(); });
-  document.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openSpeaker(b.dataset.id); });
+
+  // Talk pop-up with the abstract
+  const tdlg = document.getElementById('tdlg');
+  function openTalk(i) {
+    const t = ordered[i]; if (!t || !byId[t.id]) return;
+    const s = byId[t.id], u = safeUrl(t.slides);
+    document.getElementById('timg').src = photo(t.id);
+    document.getElementById('timg').alt = s.name;
+    document.getElementById('tmeta').textContent = s.name + ' · ' + long(t.date) + (isUp(t) ? ' · Upcoming' : '');
+    document.getElementById('ttitle').textContent = t.title;
+    document.getElementById('tbody').innerHTML =
+      (t.abstract ? `<p class="ab">${esc(t.abstract)}</p>` : '<p class="none">The abstract will be added soon.</p>') +
+      `<div class="row">${u ? `<a href="${esc(u)}">View slides</a>` : ''}
+        <button type="button" data-id="${esc(t.id)}">More talks by ${esc(s.name)}</button></div>`;
+    if (dlg.open) dlg.close();
+    if (!tdlg.open) tdlg.showModal();
+  }
+  const closeTalk = () => { if (tdlg.open) tdlg.close(); };
+  document.getElementById('tclose').addEventListener('click', closeTalk);
+  tdlg.addEventListener('click', e => { if (e.target === tdlg) closeTalk(); });
+
+  document.addEventListener('click', e => {
+    const tk = e.target.closest('[data-talk]');
+    if (tk) { openTalk(+tk.dataset.talk); return; }
+    const b = e.target.closest('[data-id]');
+    if (b) { closeTalk(); openSpeaker(b.dataset.id); }
+  });
   const route = () => { const id = location.hash.slice(1); if (byId[id]) openSpeaker(id); else closeSpeaker(); };
   addEventListener('hashchange', route); route();
 
