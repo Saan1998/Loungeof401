@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add or edit a talk · The Talk Lounge of 401</title>
+<link rel="icon" href="../assets/img/logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/add-talk.css">
+</head>
+<body>
+<header><div class="w"><img src="../assets/img/logo-small.png" alt=""><a href="../">The Talk Lounge of 401</a><a class="back" href="../">← Back to talks</a></div></header>
+
+<main class="w">
+
+  <!-- Step 1: password -->
+  <section class="card" id="lock">
+    <h1>Add or edit a talk</h1>
+    <p class="sub">For Lab 401 speakers. Enter the shared password to continue.</p>
+    <form id="lockForm">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <div class="btns"><button class="main" id="unlockBtn" type="submit">Unlock</button></div>
+    </form>
+    <div class="msg" id="lockMsg" role="alert"></div>
+  </section>
+
+  <!-- Step 2: add / edit -->
+  <section class="card hide" id="editor">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabAdd" aria-selected="true">Add a new talk</button>
+      <button type="button" role="tab" id="tabEdit" aria-selected="false">Edit a talk</button>
+    </div>
+
+    <div id="pickPane" class="hide">
+      <p class="sub">Choose a talk to change. Upcoming talks are listed first.</p>
+      <ul class="list" id="talkList"></ul>
+    </div>
+
+    <form id="talkForm">
+      <h1 id="formTitle">Add a new talk</h1>
+      <p class="sub" id="formSub">It appears on the website about 1–2 minutes after you save.</p>
+      <div class="two">
+        <div><label for="speaker">Speaker</label><select id="speaker" required></select></div>
+        <div><label for="date">Date</label><input id="date" type="date" required></div>
+      </div>
+      <label for="title">Talk title</label>
+      <input id="title" type="text" maxlength="200" required>
+      <label for="abstract">Abstract <small>(optional; leave a blank line between paragraphs)</small></label>
+      <textarea id="abstract" maxlength="3000"></textarea>
+      <div class="count" id="count">0 / 3000</div>
+      <label for="slides">Slides link <small>(optional, e.g. Google Drive or PDF link)</small></label>
+      <input id="slides" type="url" placeholder="https://">
+      <div class="btns">
+        <button class="main" id="saveBtn" type="submit">Save talk</button>
+        <button class="hide" id="cancelBtn" type="button">Cancel</button>
+        <button class="danger hide" id="deleteBtn" type="button">Delete this talk</button>
+      </div>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+</main>
+
+<script src="../data/series.js"></script>
+<script src="../data/lounge-key.js"></script>
+<script src="../assets/js/github.js"></script>
+<script src="../assets/js/add-talk.js"></script>
+</body>
+</html>

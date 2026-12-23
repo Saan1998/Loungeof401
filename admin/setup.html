@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Setup · The Talk Lounge of 401</title>
+<link rel="icon" href="../assets/img/logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/setup.css">
+</head>
+<body>
+<header><a href="../">The Talk Lounge of 401</a></header>
+<main>
+  <section class="card">
+    <h1>One-time setup</h1>
+    <p>This connects the <a href="add-talk.html">Add a talk</a> page to GitHub. You only do this once, or again later to change the password or renew the key. <b>Each time, create a new key and delete the old one on GitHub.</b> The GitHub key you paste here stays in this browser: it is locked with the password and only the locked version is saved to the repository.</p>
+  </section>
+
+  <section class="card">
+    <h2>1. Create a GitHub key for this repository</h2>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new">github.com/settings/personal-access-tokens/new</a> (signed in as the repository owner).</li>
+      <li><b>Token name:</b> <code>Talk Lounge</code>. <b>Expiration:</b> up to 1 year.</li>
+      <li><b>Repository access:</b> choose <b>Only select repositories</b> and pick <code>Loungeof401</code>.</li>
+      <li><b>Permissions → Repository permissions → Contents:</b> set to <b>Read and write</b>. Leave everything else as it is.</li>
+      <li>Click <b>Generate token</b> and copy it. It starts with <code>github_pat_</code>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>2. Lock it with the shared password</h2>
+    <form id="f">
+      <label for="tok">GitHub key</label>
+      <input id="tok" type="password" autocomplete="off" required placeholder="github_pat_…">
+      <p class="note">The locked key is public, so anyone can try to guess the password on their own computer. Use a random password, or 5–6 random words.</p>
+      <label for="p1">Shared password for speakers <small>(at least 16 characters)</small></label>
+      <input id="p1" type="password" autocomplete="new-password" minlength="16" required>
+      <button class="alt" id="gen" type="button">Suggest a strong password</button>
+      <div class="msg" id="genOut" role="status"></div>
+      <label for="p2">Type the password again</label>
+      <input id="p2" type="password" autocomplete="new-password" minlength="16" required>
+      <button id="go" type="submit">Lock and save</button>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+    <p class="warn"><b>If the password leaks:</b> delete the key on <a href="https://github.com/settings/personal-access-tokens">GitHub</a> first, then run this page with a new key and a new password. Changing only the password is not enough: the old locked key stays in the repository history, and the old password still opens it.</p>
+  </section>
+</main>
+
+<script src="../assets/js/github.js"></script>
+<script src="../assets/js/setup.js"></script>
+</body>
+</html>

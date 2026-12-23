@@ -1,0 +1,26 @@
+:root{color-scheme:light;--cream:#f9f4e7;--indigo:#2b2180;--red:#d42e2e;--ink:#1b1a2e;--muted:#5c5872;--rule:#e2d9c3;--card:#fffdf7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Josefin Sans",Inter,sans-serif;font-weight:700;line-height:1.15;margin:0}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{background:var(--indigo);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font:700 20px "Josefin Sans",Inter,sans-serif}
+main{max-width:780px;margin:0 auto;padding:32px 20px 64px}
+.card{background:var(--card);border:2px solid var(--indigo);border-radius:4px;padding:26px;margin-bottom:24px}
+h1{font-size:32px;color:var(--indigo);margin-bottom:8px}
+h2{font-size:22px;color:var(--indigo);margin-bottom:10px}
+ol{padding-left:22px;margin:8px 0 0}ol li{margin:6px 0}
+code{background:#efe8d4;padding:1px 6px;border-radius:4px;font-size:14px}
+label{display:block;font-weight:600;font-size:14.5px;margin:16px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid #cfc6ad;border-radius:8px;background:#fff}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;cursor:pointer;border:0;background:var(--red);color:#fff;margin-top:20px}
+button:disabled{opacity:.55;cursor:wait}
+.msg{margin-top:16px;padding:12px 14px;border-radius:8px;display:none}
+.msg.err{display:block;background:#fbe3e3;color:#8a1c1c}
+.msg.ok{display:block;background:#e1f3e9;color:#1f7a4d}
+.msg.info{display:block;background:#ece9fb;color:var(--indigo)}
+.note{color:var(--muted);font-size:14.5px}
+button.alt{background:#fff;color:var(--indigo);border:1.5px solid var(--indigo);margin-top:10px}
+.warn{background:#fbe3e3;color:#8a1c1c;padding:12px 14px;border-radius:8px}

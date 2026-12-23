@@ -1,9 +1,10 @@
-/* Shared helpers for add-talk.html and setup.html.
-   The GitHub key is stored in lounge-key.js only in encrypted form (AES-GCM),
+/* Shared helpers for admin/add-talk.html and admin/setup.html.
+   The GitHub key is stored in data/lounge-key.js only in encrypted form (AES-GCM),
    with the encryption key derived from the shared password (PBKDF2-SHA256).
-   Nothing here is secret: without the password the stored key is unreadable. */
+   The locked key is public and old copies stay in the git history, so the password
+   must be long, and a leaked password means the GitHub key itself must be replaced. */
 
-const REPO = { owner: "Saan1998", name: "Loungeof401", branch: "main", talksPath: "talks.js", keyPath: "lounge-key.js" };
+const REPO = { owner: "Saan1998", name: "Loungeof401", branch: "main", talksPath: "data/talks.js", keyPath: "data/lounge-key.js" };
 const PBKDF2_ITER = 600000;
 
 const enc = new TextEncoder(), dec = new TextDecoder();
@@ -66,14 +67,18 @@ async function checkAccess(token) {
 /* ---------- talks.js reading and writing ---------- */
 function readTalksFile(src) {
   // talks.js is the site's own data file from this repository
-  const out = new Function(src + '\n;return { TALKS: typeof TALKS !== "undefined" ? TALKS : [], SPEAKERS: typeof SPEAKERS !== "undefined" ? SPEAKERS : [] };')();
-  return { talks: out.TALKS.filter(t => t && t.id), speakers: out.SPEAKERS };
+  let list;
+  try { list = new Function(src + '\n;return TALKS;')(); }
+  catch (e) { throw new Error('data/talks.js has a typing mistake (often a missing comma or quote). Fix it on GitHub first. Details: ' + e.message); }
+  return list.filter(t => t && t.id).map(t => ({ ...t, date: String(t.date || ''), title: String(t.title || '') }));
 }
 
 function talkLine(t) {
   const parts = [`id: ${JSON.stringify(t.id)}`, `date: ${JSON.stringify(t.date)}`, `title: ${JSON.stringify(t.title)}`];
   if (t.abstract) parts.push(`abstract: ${JSON.stringify(t.abstract)}`);
   if (t.slides) parts.push(`slides: ${JSON.stringify(t.slides)}`);
+  // keep any extra fields someone added by hand
+  for (const [k, v] of Object.entries(t)) if (!['id', 'date', 'title', 'abstract', 'slides'].includes(k)) parts.push(`${JSON.stringify(k)}: ${JSON.stringify(v)}`);
   return '  { ' + parts.join(', ') + ' },';
 }
 
@@ -105,9 +110,8 @@ function writeTalksFile(src, talks) {
     '\n\n  // Example (copy this line for the next talk, then remove the two slashes):' +
     '\n  // { id: "santanu", date: "2027-01-13", title: "Talk title", abstract: "", slides: "" },\n]';
   const out = src.slice(0, open) + body + src.slice(close + 1);
-  // safety check before anything is saved: everything else in the file must survive
-  const before = readTalksFile(src), after = readTalksFile(out);
-  if (after.speakers.length !== before.speakers.length || after.talks.length !== talks.length)
+  // safety check before anything is saved: the new file must load and hold every talk
+  if (readTalksFile(out).length !== talks.length)
     throw new Error('Safety check failed; nothing was saved. Please tell the site owner.');
   return out;
 }
@@ -118,8 +122,8 @@ const sameTalk = (a, b) => a.id === b.id && a.date === b.date && a.title === b.t
 async function updateTalks(token, change, message) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const file = await getFile(token, REPO.talksPath);
-    if (!file) throw new Error('talks.js was not found in the repository.');
-    const { talks } = readTalksFile(file.text);
+    if (!file) throw new Error('data/talks.js was not found in the repository.');
+    const talks = readTalksFile(file.text);
     const next = change(talks.map(t => ({ ...t })));
     const text = writeTalksFile(file.text, next);
     try { return await putFile(token, REPO.talksPath, text, file.sha, message); }
