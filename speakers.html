@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speakers · The Talk Lounge of 401</title>
+<meta name="description" content="Speakers of The Talk Lounge of 401 and their talks.">
+<link rel="icon" href="assets/img/logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+ 
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/logo-small.png" alt="" width="180" height="212">The Talk Lounge</a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="speakers.html" aria-current="page">Speakers</a>
+      <a href="talks.html">Talks</a>
+    </nav>
+    <a class="addbtn" href="admin/add-talk.html"><span aria-hidden="true">+</span> Add or edit</a>
+  </div>
+</div>
+ 
+<main>
+  <section id="speakers">
+    <div class="wrap">
+      <h1 class="page">Speakers</h1>
+      <p class="sub">Choose a speaker to see their talks.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+ 
+<footer><div class="wrap"><span>The Talk Lounge of 401</span><span id="upd"></span></div></footer>
+ 
+<script src="data/series.js"></script>
+<script src="data/talks.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

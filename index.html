@@ -4,73 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Talk Lounge of 401</title>
+<meta name="claude:search" content="Website for a weekly lab talk series called The Talk Lounge of 401. Visitors see the series logo, the next scheduled talk, five speaker portraits they can click to see each person's talks with dates, and a full list of talks. Cream, indigo and red design taken from the series logo, with painted portraits.">
 <meta name="description" content="The Talk Lounge of 401: a weekly talk series by the members of Lab 401.">
 <link rel="icon" href="assets/img/logo-small.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-
-<!-- ===================== HEADER ===================== -->
+ 
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/logo-small.png" alt="" width="180" height="212">The Talk Lounge</a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page">Home</a>
+      <a href="speakers.html">Speakers</a>
+      <a href="talks.html">Talks</a>
+    </nav>
+    <a class="addbtn" href="admin/add-talk.html"><span aria-hidden="true">+</span> Add or edit</a>
+  </div>
+</div>
+ 
 <header>
-  <a class="addbtn" href="admin/add-talk.html"><span aria-hidden="true">+</span> Add or edit a talk</a>
   <div class="wrap">
     <img class="logo" src="assets/img/logo.gif" width="344" height="360" alt="The Talk Lounge, 401: logo of a person reading on a tablet inside a red circle">
     <div>
       <h1>The Talk Lounge <span>of 401</span></h1>
       <p class="note" id="note"></p>
       <p class="when" id="when"></p>
-      <div class="next tba" id="next" aria-live="polite">
+      <div class="next tba" id="next">
         <div><div class="k">Next talk</div><div class="t">To be announced</div></div>
       </div>
     </div>
   </div>
 </header>
-
-<!-- ===================== SPEAKERS ===================== -->
-<section id="speakers">
-  <div class="wrap">
-    <h2>Speakers</h2>
-    <p class="sub">Tap a speaker to see their talks.</p>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<!-- ===================== ALL TALKS ===================== -->
-<section id="talks">
-  <div class="wrap">
-    <h2>All talks</h2>
-    <ul class="list" id="list"></ul>
-  </div>
-</section>
-
-<!-- ===================== SPEAKER PANEL ===================== -->
-<dialog id="dlg" aria-labelledby="dname">
-  <div class="dh">
-    <img id="dimg" src="" alt="">
-    <div><h3 id="dname"></h3><p id="dcount"></p></div>
-    <button class="x" id="close" type="button" aria-label="Close">×</button>
-  </div>
-  <div class="db" id="dbody"></div>
-</dialog>
-
-<!-- ===================== TALK / ABSTRACT POP-UP ===================== -->
-<dialog id="tdlg" aria-labelledby="ttitle">
-  <div class="dh">
-    <img id="timg" src="" alt="">
-    <div><p id="tmeta" style="margin:0 0 6px"></p><h3 id="ttitle"></h3></div>
-    <button class="x" id="tclose" type="button" aria-label="Close">×</button>
-  </div>
-  <div class="db" id="tbody"></div>
-</dialog>
-
-<!-- ===================== FOOTER ===================== -->
+ 
+<main>
+  <section id="talks">
+    <div class="wrap">
+      <h2 id="soonTitle">Coming up</h2>
+      <ul class="list" id="soon"></ul>
+      <a class="more" href="talks.html">See all talks</a>
+    </div>
+  </section>
+</main>
+ 
 <footer><div class="wrap"><span>The Talk Lounge of 401</span><span id="upd"></span></div></footer>
-
+ 
 <script src="data/series.js"></script>
 <script src="data/talks.js"></script>
-<script src="assets/js/home.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
