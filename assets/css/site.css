@@ -130,12 +130,16 @@ main{flex:1;display:flex;flex-direction:column}
 main>section:last-child{flex:1}
 footer{border-top:1px solid #4a40a3;background:var(--indigo);color:#cfc9f2;font-size:14.5px;padding:26px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-/* ---------- Faded campus photo behind every page ----------
-   Change opacity to make it fainter (0.08) or stronger (0.25).
-   To remove it, delete this block. */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:url("../img/background.jpg") center/cover no-repeat;opacity:.36}
-html{background:var(--bg)}
+/* ---------- Campus photo behind every page (option D) ----------
+   --photo: how strong the photo is (0.40 softer, 0.70 stronger)
+   --veil:  the soft white layer behind the text (raise the last number for more contrast)
+   To remove the photo, delete this block. */
+:root{--photo:.55;--veil:light-dark(rgba(255,255,255,.55),rgba(20,17,46,.62));--page:light-dark(#ffffff,#14112e)}
+html{background:var(--page)}
 body{background:transparent}
-.bar,header{background:color-mix(in srgb,var(--cream) 72%,transparent)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("../img/background.jpg") center/cover no-repeat;opacity:var(--photo)}
+main{background:var(--veil)}
+main:has(#speakers){background:none}
+.bar,header{background:rgba(255,255,255,.78)}   /* top area stays light so its dark text reads in dark mode too */
 #speakers{background:color-mix(in srgb,var(--indigo) 86%,transparent)}
