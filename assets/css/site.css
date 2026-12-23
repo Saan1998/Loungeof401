@@ -134,7 +134,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
    Change opacity to make it fainter (0.08) or stronger (0.25).
    To remove it, delete this block. */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:url("../img/background.jpg") center/cover no-repeat;opacity:.16}
+  background:url("../img/background.jpg") center/cover no-repeat;opacity:.36}
 html{background:var(--bg)}
 body{background:transparent}
 .bar,header{background:color-mix(in srgb,var(--cream) 72%,transparent)}
