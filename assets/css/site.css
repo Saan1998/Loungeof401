@@ -139,7 +139,22 @@ html{background:var(--page)}
 body{background:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:url("../img/background.jpg") center/cover no-repeat;opacity:var(--photo)}
-main{background:var(--veil)}
-main:has(#speakers){background:none}
 .bar,header{background:rgba(255,255,255,.78)}   /* top area stays light so its dark text reads in dark mode too */
-#speakers{background:color-mix(in srgb,var(--indigo) 86%,transparent)}
+
+/* ---------- Swapped look: Home and Talks on indigo, Speakers on the clear photo ---------- */
+/* Home + Talks: translucent indigo with light text */
+#talks{background:color-mix(in srgb,var(--indigo) 86%,transparent);color:#fff}
+#talks h1,#talks h2{color:#fff}
+#talks .list{border-top-color:rgba(255,255,255,.7)}
+#talks .list li{border-bottom-color:rgba(255,255,255,.18)}
+#talks .list .d small,#talks .soon,#talks .empty{color:#cfc9f2}
+#talks .who:hover span{color:#ffc2b8}
+#talks .abs{border-color:#ff8f80;color:#ffd9d2}
+#talks .abs:hover{background:var(--red);border-color:var(--red);color:#fff}
+#talks .more{color:#ffd9d2}
+/* Speakers: soft veil over the clear photo, dark text */
+main:has(#speakers){background:var(--veil)}
+#speakers{background:none;color:var(--ink)}
+#speakers h1{color:light-dark(var(--indigo),#fff)}
+#speakers .sub,#speakers .sp .c{color:var(--muted)}
+#speakers .sp{color:var(--ink)}
