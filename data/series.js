@@ -2,7 +2,7 @@
 
 /* Shown under the title and in the "Next talk" box */
 const SERIES_NOTE = "A weekly talk series by the members of Lab 401.";
-const SERIES_DAY = "Every Wednesday";      // add the time here, e.g. "Every Wednesday, 3–4 PM"
+const SERIES_DAY = "Every Wednesday, 3:00 PM";      // add the time here, e.g. "Every Wednesday, 3–4 PM"
 const SERIES_VENUE = "Lab-401, CD Deshmukh Bhawan";
 
 /* The photo of each speaker is assets/img/speakers/<id>.jpg */
