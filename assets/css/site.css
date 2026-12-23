@@ -130,3 +130,12 @@ main{flex:1;display:flex;flex-direction:column}
 main>section:last-child{flex:1}
 footer{border-top:1px solid #4a40a3;background:var(--indigo);color:#cfc9f2;font-size:14.5px;padding:26px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+/* ---------- Faded campus photo behind every page ----------
+   Change opacity to make it fainter (0.08) or stronger (0.25).
+   To remove it, delete this block. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("../img/background.jpg") center/cover no-repeat;opacity:.16}
+html{background:var(--bg)}
+body{background:transparent}
+.bar,header{background:color-mix(in srgb,var(--cream) 72%,transparent)}
+#speakers{background:color-mix(in srgb,var(--indigo) 86%,transparent)}
