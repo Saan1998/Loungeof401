@@ -60,10 +60,10 @@ button:disabled{opacity:.55;cursor:wait}
     <form id="f">
       <label for="tok">GitHub key</label>
       <input id="tok" type="password" autocomplete="off" required placeholder="github_pat_…">
-      <label for="p1">Shared password for speakers <small>(at least 10 characters; a short sentence works well)</small></label>
-      <input id="p1" type="password" autocomplete="new-password" minlength="10" required>
+      <label for="p1">Shared password for speakers <small>(at least 6 characters; longer is safer)</small></label>
+      <input id="p1" type="password" autocomplete="new-password" minlength="6" required>
       <label for="p2">Type the password again</label>
-      <input id="p2" type="password" autocomplete="new-password" minlength="10" required>
+      <input id="p2" type="password" autocomplete="new-password" minlength="6" required>
       <button id="go" type="submit">Lock and save</button>
     </form>
     <div class="msg" id="msg" role="status"></div>
@@ -81,7 +81,7 @@ button:disabled{opacity:.55;cursor:wait}
     e.preventDefault();
     const tok = $('tok').value.trim(), p1 = $('p1').value, p2 = $('p2').value;
     if (p1 !== p2) return show('The two passwords do not match.', 'err');
-    if (p1.length < 10) return show('Please use at least 10 characters.', 'err');
+    if (p1.length < 6) return show('Please use at least 6 characters.', 'err');
     const b = $('go'); b.disabled = true; b.textContent = 'Working…';
     try {
       show('Checking the key…', 'info');

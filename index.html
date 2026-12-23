@@ -39,6 +39,10 @@ button{font:inherit;color:inherit}
 <!-- ===================== HEADER ===================== -->
 <style>
 header{background:var(--cream);color:#1b1a2e;border-bottom:6px solid var(--indigo)}
+header{position:relative}
+.addbtn{position:absolute;top:18px;right:20px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--red);color:#fff;font:600 15px Inter,sans-serif;text-decoration:none;box-shadow:0 2px 0 var(--indigo);z-index:2}
+.addbtn:hover{background:#b92323}
+.addbtn span{font-size:20px;line-height:1}
 header .wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:center;padding-top:36px;padding-bottom:40px}
 header .logo{width:100%;height:auto;display:block}
 header h1{font-size:clamp(38px,5.4vw,60px);color:var(--indigo)}
@@ -56,9 +60,11 @@ header .note{font-size:18px;color:#4d4866;margin:12px 0 26px}
 .abs{display:inline-flex;align-items:center;min-height:32px;margin-top:8px;padding:0 12px;border-radius:99px;border:1.5px solid var(--red);background:none;color:var(--red);font:600 13.5px Inter,sans-serif;cursor:pointer}
 .abs:hover{background:var(--red);color:#fff}
 @media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr);gap:24px;justify-items:center;text-align:center}
-  header .logo{max-width:230px}.next{text-align:left;margin:0 auto}}
+  header .logo{max-width:230px}.next{text-align:left;margin:0 auto}
+  .addbtn{position:static;margin:16px auto 0;display:flex;width:max-content}}
 </style>
 <header>
+  <a class="addbtn" href="add-talk.html"><span aria-hidden="true">+</span> Add or edit a talk</a>
   <div class="wrap">
     <img class="logo" src="logo.gif" alt="The Talk Lounge, 401: logo of a person reading on a tablet inside a red circle">
     <div>
@@ -174,7 +180,7 @@ dialog::backdrop{background:rgba(20,16,60,.6)}
 footer{background:var(--indigo);color:#cfc9f2;font-size:14.5px;padding:26px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 </style>
-<footer><div class="wrap"><span>The Talk Lounge of 401</span><span><span id="upd"></span> · <a href="add-talk.html" style="color:#fff">Add or edit a talk</a></span></div></footer>
+<footer><div class="wrap"><span>The Talk Lounge of 401</span><span id="upd"></span></div></footer>
 
 <script src="talks.js"></script>
 <script>
