@@ -17,7 +17,8 @@
 
 const TALKS = [
   {   id: "gourab", date: "2027-01-06", title: "Threshold Signatures", abstract: "A threshold signature scheme divides a private signing key among n participants, requiring at least t participants to generate a valid signature. Each participant produces a partial signature using their share of the key. In BLS threshold signatures, these partial signatures are combined via Lagrange interpolation to produce a single short signature that can be verified with a common public key, without requiring communication among participants during signing." },
-];
+      { id: "krishnakanta", date: "2027-01-13", title: "Shot-Noise-Aware Quantum Kernel", abstract: "Kernel methods map data into a high-dimensional feature space, where nonlinear problems can be solved with linear models. Quantum kernels extend this idea by using the Hilbert space of a quantum system as the feature space. On a real quantum device, however, each kernel value must be estimated from a finite number of measurement shots, and the resulting shot noise limits the practical use of quantum kernels. In this talk, we discuss how to address this problem." },
+   ];
 
 
 /* SPEAKERS — change a name or role here; the photo is <id>.jpg (e.g. santanu.jpg) */
