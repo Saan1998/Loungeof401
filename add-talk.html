@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add or edit a talk · The Talk Lounge of 401</title>
+<link rel="icon" href="logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#f9f4e7;--indigo:#2b2180;--red:#d42e2e;--ink:#1b1a2e;--muted:#5c5872;--rule:#e2d9c3;--card:#fffdf7;--ok:#1f7a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Josefin Sans",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{background:var(--indigo);color:#fff}
+header .w{display:flex;align-items:center;gap:16px;padding:14px 20px}
+header img{width:54px;height:auto;border-radius:3px;background:var(--cream)}
+header a{color:#fff;text-decoration:none;font:700 20px "Josefin Sans",Inter,sans-serif}
+header .back{margin-left:auto;font:500 14.5px Inter,sans-serif;opacity:.85}
+.w{max-width:860px;margin:0 auto}
+main{padding:32px 20px 64px}
+.card{background:var(--card);border:2px solid var(--indigo);outline:1px solid var(--indigo);outline-offset:5px;border-radius:4px;padding:26px}
+h1{font-size:34px;color:var(--indigo);margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 22px}
+label{display:block;font-weight:600;font-size:14.5px;margin:16px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid #cfc6ad;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;cursor:pointer;border:1.5px solid var(--indigo);background:#fff;color:var(--indigo)}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button.danger{border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.55;cursor:wait}
+.msg{margin-top:16px;padding:12px 14px;border-radius:8px;font-size:15px;display:none}
+.msg.err{display:block;background:#fbe3e3;color:#8a1c1c}
+.msg.ok{display:block;background:#e1f3e9;color:var(--ok)}
+.msg.info{display:block;background:#ece9fb;color:var(--indigo)}
+.tabs{display:flex;gap:8px;margin:0 0 20px;border-bottom:2px solid var(--rule)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:0 6px;margin-bottom:-2px;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--indigo);border-bottom-color:var(--red)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.list .d{font-weight:600;font-size:14.5px}
+.list .t{font-weight:600}
+.list .s{color:var(--muted);font-size:14px}
+.list button{min-height:38px;padding:0 14px}
+.count{color:var(--muted);font-size:13.5px;text-align:right;margin-top:4px}
+.hide{display:none!important}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.list li{grid-template-columns:minmax(0,1fr) auto}.list .d{grid-column:1/-1}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="logo-small.png" alt=""><a href="./">The Talk Lounge of 401</a><a class="back" href="./">← Back to talks</a></div></header>
+
+<main class="w">
+
+  <!-- Step 1: password -->
+  <section class="card" id="lock">
+    <h1>Add or edit a talk</h1>
+    <p class="sub">For Lab 401 speakers. Enter the shared password to continue.</p>
+    <form id="lockForm">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <div class="btns"><button class="main" id="unlockBtn" type="submit">Unlock</button></div>
+    </form>
+    <div class="msg" id="lockMsg" role="alert"></div>
+  </section>
+
+  <!-- Step 2: add / edit -->
+  <section class="card hide" id="editor">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabAdd" aria-selected="true">Add a new talk</button>
+      <button type="button" role="tab" id="tabEdit" aria-selected="false">Edit a talk</button>
+    </div>
+
+    <div id="pickPane" class="hide">
+      <p class="sub">Choose a talk to change. Upcoming talks are listed first.</p>
+      <ul class="list" id="talkList"></ul>
+    </div>
+
+    <form id="talkForm">
+      <h1 id="formTitle">Add a new talk</h1>
+      <p class="sub" id="formSub">It appears on the website about 1–2 minutes after you save.</p>
+      <div class="two">
+        <div><label for="speaker">Speaker</label><select id="speaker" required></select></div>
+        <div><label for="date">Date</label><input id="date" type="date" required></div>
+      </div>
+      <label for="title">Talk title</label>
+      <input id="title" type="text" maxlength="200" required>
+      <label for="abstract">Abstract <small>(optional, shown in the pop-up)</small></label>
+      <textarea id="abstract" maxlength="3000"></textarea>
+      <div class="count" id="count">0 / 3000</div>
+      <label for="slides">Slides link <small>(optional, e.g. Google Drive or PDF link)</small></label>
+      <input id="slides" type="url" placeholder="https://">
+      <div class="btns">
+        <button class="main" id="saveBtn" type="submit">Save talk</button>
+        <button class="hide" id="cancelBtn" type="button">Cancel</button>
+        <button class="danger hide" id="deleteBtn" type="button">Delete this talk</button>
+      </div>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+</main>
+
+<script src="talks.js"></script>
+<script src="lounge-key.js" onerror="window.LOUNGE_KEY_MISSING=true"></script>
+<script src="lounge-admin.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let token = null, speakers = (typeof SPEAKERS !== 'undefined' ? SPEAKERS : []), talks = [], editing = null;
+  const nameOf = id => (speakers.find(s => s.id === id) || {}).name || id;
+  const show = (el, text, kind) => { el.className = 'msg ' + kind; el.innerHTML = text; };
+  const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const niceDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+  $('speaker').innerHTML = '<option value="">Choose…</option>' + speakers.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  $('abstract').addEventListener('input', () => $('count').textContent = $('abstract').value.length + ' / 3000');
+
+  if (window.LOUNGE_KEY_MISSING || typeof LOUNGE_KEY === 'undefined') {
+    show($('lockMsg'), 'This page is not set up yet. The site owner needs to run <a href="setup.html">setup</a> once.', 'info');
+    $('unlockBtn').disabled = true;
+  }
+
+  // Step 1: unlock
+  $('lockForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('unlockBtn'); btn.disabled = true; btn.textContent = 'Checking…';
+    try {
+      try { token = await unlockSecret(LOUNGE_KEY, $('pw').value); }
+      catch { throw new Error('Wrong password. Please try again.'); }
+      await checkAccess(token);
+      await refresh();
+      $('pw').value = '';
+      $('lock').classList.add('hide'); $('editor').classList.remove('hide');
+      $('speaker').focus();
+    } catch (err) {
+      token = null;
+      show($('lockMsg'), esc(err.status === 401 ? 'The saved GitHub key has expired or was removed. Ask the site owner to run setup again.' : err.message), 'err');
+    } finally { btn.disabled = false; btn.textContent = 'Unlock'; }
+  });
+
+  async function refresh() {
+    const file = await getFile(token, REPO.talksPath);
+    const data = readTalksFile(file.text);
+    talks = data.talks; if (data.speakers.length) speakers = data.speakers;
+    renderList();
+  }
+
+  function renderList() {
+    const t0 = todayStr();
+    const up = talks.filter(t => t.date >= t0).sort((a, b) => a.date.localeCompare(b.date));
+    const past = talks.filter(t => t.date < t0).sort((a, b) => b.date.localeCompare(a.date));
+    const all = [...up, ...past];
+    $('talkList').innerHTML = all.length ? all.map((t, i) => `
+      <li><span class="d">${esc(niceDate(t.date))}</span>
+        <span><span class="t">${esc(t.title)}</span><br><span class="s">${esc(nameOf(t.id))}${t.date >= t0 ? ' · upcoming' : ''}</span></span>
+        <button type="button" data-i="${i}">Edit</button></li>`).join('')
+      : '<li><span class="s">No talks yet. Use "Add a new talk".</span></li>';
+    $('talkList').querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => startEdit(all[+b.dataset.i])));
+  }
+
+  // tabs
+  function setTab(edit, keepMsg) {
+    $('tabAdd').setAttribute('aria-selected', !edit); $('tabEdit').setAttribute('aria-selected', edit);
+    $('pickPane').classList.toggle('hide', !edit);
+    $('talkForm').classList.toggle('hide', edit);
+    if (!keepMsg) $('msg').className = 'msg';
+    if (!edit) startAdd();
+  }
+  $('tabAdd').addEventListener('click', () => setTab(false));
+  $('tabEdit').addEventListener('click', () => setTab(true));
+
+  function fill(t) {
+    $('speaker').value = t.id || ''; $('date').value = t.date || ''; $('title').value = t.title || '';
+    $('abstract').value = t.abstract || ''; $('slides').value = t.slides || '';
+    $('count').textContent = $('abstract').value.length + ' / 3000';
+  }
+  function startAdd() {
+    editing = null; fill({});
+    $('formTitle').textContent = 'Add a new talk';
+    $('formSub').textContent = 'It appears on the website about 1–2 minutes after you save.';
+    $('saveBtn').textContent = 'Save talk';
+    $('cancelBtn').classList.add('hide'); $('deleteBtn').classList.add('hide');
+  }
+  function startEdit(t) {
+    editing = { ...t }; fill(t);
+    $('pickPane').classList.add('hide'); $('talkForm').classList.remove('hide');
+    $('formTitle').textContent = 'Edit talk';
+    $('formSub').textContent = 'Change anything below, then save.';
+    $('saveBtn').textContent = 'Save changes';
+    $('cancelBtn').classList.remove('hide'); $('deleteBtn').classList.remove('hide');
+    $('deleteBtn').textContent = 'Delete this talk'; delete $('deleteBtn').dataset.sure;
+    $('title').focus();
+  }
+  $('cancelBtn').addEventListener('click', () => setTab(true));
+
+  function readForm() {
+    const t = { id: $('speaker').value, date: $('date').value, title: $('title').value.trim(),
+                abstract: $('abstract').value.trim().replace(/\s*\n\s*/g, ' '), slides: $('slides').value.trim() };
+    if (!t.id) throw new Error('Please choose the speaker.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date)) throw new Error('Please choose the date.');
+    if (!t.title) throw new Error('Please enter the talk title.');
+    if (t.slides && !/^https?:\/\//i.test(t.slides)) throw new Error('The slides link should start with https://');
+    return t;
+  }
+
+  async function save(change, message, done) {
+    const btns = [$('saveBtn'), $('deleteBtn')]; btns.forEach(b => b.disabled = true);
+    show($('msg'), 'Saving…', 'info');
+    try {
+      const res = await updateTalks(token, change, message);
+      await refresh();
+      const url = res && res.commit && res.commit.html_url;
+      show($('msg'), esc(done) + ' The website updates in about 1–2 minutes.' + (url ? ` <a href="${esc(url)}">View the change on GitHub</a>.` : ''), 'ok');
+      return true;
+    } catch (err) {
+      show($('msg'), esc(err.status === 401 ? 'The saved GitHub key has expired. Ask the site owner to run setup again.' : 'Could not save: ' + err.message), 'err');
+      return false;
+    } finally { btns.forEach(b => b.disabled = false); }
+  }
+
+  $('talkForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    let t; try { t = readForm(); } catch (err) { show($('msg'), esc(err.message), 'err'); return; }
+    if (!editing) {
+      if (talks.some(x => sameTalk(x, t))) { show($('msg'), 'This talk is already listed.', 'err'); return; }
+      const ok = await save(list => [...list, t], `Add talk: ${nameOf(t.id)}, ${t.date}`, `Saved "${t.title}".`);
+      if (ok) startAdd();
+    } else {
+      const orig = editing;
+      const ok = await save(list => {
+        const i = list.findIndex(x => sameTalk(x, orig));
+        if (i < 0) throw new Error('This talk was changed or removed by someone else. Reopen "Edit a talk" and try again.');
+        list[i] = t; return list;
+      }, `Edit talk: ${nameOf(t.id)}, ${t.date}`, `Updated "${t.title}".`);
+      if (ok) editing = { ...t };
+    }
+  });
+
+  // delete asks twice, inside the page
+  $('deleteBtn').addEventListener('click', async () => {
+    const b = $('deleteBtn');
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Click again to delete'; return; }
+    const orig = editing;
+    const ok = await save(list => {
+      const i = list.findIndex(x => sameTalk(x, orig));
+      if (i < 0) throw new Error('This talk was already removed.');
+      list.splice(i, 1); return list;
+    }, `Delete talk: ${nameOf(orig.id)}, ${orig.date}`, `Deleted "${orig.title}".`);
+    if (ok) setTab(true, true);
+  });
+
+  startAdd();
+  $('date').min = '2024-01-01';
+}
+</script>
+</body>
+</html>
